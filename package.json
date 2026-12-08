@@ -1,0 +1,21 @@
+{
+  "name": "express-routing-practice",
+  "version": "1.0.0",
+  "description": "Практическая работа №20: Express.js — настройка роутинга и middleware",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "keywords": [
+    "express",
+    "nodejs",
+    "routing",
+    "rest-api",
+    "middleware"
+  ],
+  "license": "ISC"
+}

@@ -1,0 +1,189 @@
+{
+  "info": {
+    "name": "Express.js Practice 20 API",
+    "description": "Коллекция запросов для тестирования роутинга и middleware Express.js (ПР №20)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "GET Главная",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/"
+          }
+        },
+        {
+          "name": "GET Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        },
+        {
+          "name": "GET Status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/status"
+          }
+        },
+        {
+          "name": "GET 404 Несуществующий маршрут",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/unknown"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "GET Все пользователи",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "GET Фильтр пользователей (role & search)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users?role=user&search=Петр"
+          }
+        },
+        {
+          "name": "GET Пользователь по ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/1"
+          }
+        },
+        {
+          "name": "GET Неверный формат ID (400)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/abc"
+          }
+        },
+        {
+          "name": "POST Создать пользователя",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Алексей Смирнов\",\n  \"email\": \"alex@example.com\",\n  \"role\": \"user\"\n}"
+            },
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "PUT Обновить пользователя",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Иван Обновленный\",\n  \"email\": \"ivan.new@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/users/1"
+          }
+        },
+        {
+          "name": "DELETE Удалить пользователя",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/users/2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "GET Все товары",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "GET Фильтр товаров",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?category=electronics&inStock=true&minPrice=5000&maxPrice=40000"
+          }
+        },
+        {
+          "name": "GET Товар по ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/1"
+          }
+        },
+        {
+          "name": "POST Создать товар",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Клавиатура\",\n  \"price\": 6500,\n  \"category\": \"electronics\",\n  \"inStock\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "PUT Обновить товар",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 47900,\n  \"inStock\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/products/1"
+          }
+        },
+        {
+          "name": "DELETE Удалить товар",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/products/3"
+          }
+        }
+      ]
+    }
+  ]
+}
